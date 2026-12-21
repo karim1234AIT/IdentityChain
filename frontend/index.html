@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IdentityChain — identités numériques des employés</title>
+  <meta name="description" content="DApp de gestion décentralisée des identités numériques des employés sur ZKsync Era.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317263A'/%3E%3Cpath d='M9 22V10h3v12zM15 10h4a6 6 0 010 12h-4zm3 3v6h1a3 3 0 000-6z' fill='%23EEF1F5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- ethers.js v6 est fourni localement (vendor/) : la DApp fonctionne sans CDN -->
+  <script type="importmap">{ "imports": { "ethers": "./vendor/ethers.min.js" } }</script>
+</head>
+<body>
+  <a class="skip" href="#view">Aller au contenu</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M9 22V10h3v12zM15 10h4a6 6 0 010 12h-4zm3 3v6h1a3 3 0 000-6z"/></svg>
+      <span>IdentityChain</span>
+    </a>
+    <div class="topbar-status" id="topbar-status"></div>
+    <button class="btn btn-primary" id="connect-btn" type="button">Connecter MetaMask</button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Navigation principale">
+      <a href="#/" data-route="dashboard">Tableau de bord</a>
+      <a href="#/me" data-route="me" data-need="identity">Mon identité</a>
+      <a href="#/shared" data-route="shared" data-need="account">Partagées avec moi</a>
+      <div class="nav-group" data-need="staff">
+        <span class="nav-title">Ressources humaines</span>
+        <a href="#/create" data-route="create">Nouvelle identité</a>
+        <a href="#/directory" data-route="directory">Annuaire des identités</a>
+      </div>
+      <a href="#/verify" data-route="verify">Vérifier</a>
+      <a href="#/admin" data-route="admin" data-need="admin">Administration</a>
+      <a href="#/settings" data-route="settings">Paramètres</a>
+      <p class="sidebar-foot" id="sidebar-foot"></p>
+    </nav>
+
+    <main id="view" tabindex="-1"></main>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
