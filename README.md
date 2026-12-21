@@ -13,7 +13,7 @@ A decentralized app on ZKsync Era: personal data stays encrypted in the browser,
 [![Tests](https://img.shields.io/badge/tests-20%2F20_passing-2E7D4F)](#tests)
 [![License](https://img.shields.io/badge/license-MIT-E07B2C)](LICENSE)
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Security model](#security-model) · [Screenshots](#screenshots) · [Full report (FR)](docs/Rapport-IdentityChain.pdf)
+[Quick start](#quick-start) · [Deployment](#deployment) · [Architecture](#architecture) · [Security model](#security-model) · [Screenshots](#screenshots) · [Full report (FR)](docs/Rapport-IdentityChain.pdf)
 
 <img src="docs/images/carte-dechiffree.jpg" width="760" alt="Decrypted employee identity card in the DApp">
 
@@ -137,18 +137,37 @@ git clone https://github.com/karim1234AIT/IdentityChain.git
 cd IdentityChain
 npm install
 npm test              # compiles the contract and runs the 20 tests
-npm run node          # local blockchain (separate terminal)
-npm run deploy:local  # deploys your own contract, you become Admin
-npm start             # serves the DApp on http://localhost:8080
 ```
 
-On Windows, `lancer-dapp.bat` also starts the DApp.
+Then deploy your own contract with one of the two options below. On Windows, `lancer-dapp.bat` starts the DApp.
 
 **Deployed contract**: [`0xbEdFA90E901b90215F098Fde5c8e65389DEB9138`](https://block-explorer.zksync-era-testnet.zksync.dev/address/0xbEdFA90E901b90215F098Fde5c8e65389DEB9138) on ZKsync Era Testnet. This is the demo instance: its Admin belongs to the authors, so deploy your own contract to develop.
 
 > The former ZKsync Era Sepolia testnet (chain 300) was shut down on 11 December 2026. This project uses its replacement, ZKsync Era Testnet (chain 312), which still settles on Sepolia.
 
-To work locally, import a few of the accounts printed by `npm run node` into MetaMask (network `http://127.0.0.1:8545`, chain 31337), then paste the contract address and your Pinata JWT in the DApp settings. Step-by-step guide with screenshots (French): [docs/GUIDE.md](docs/GUIDE.md).
+## Deployment
+
+Whichever option you choose, the deploying account becomes Admin. Paste the contract address in the DApp settings (or in `frontend/js/config.js`), together with your Pinata JWT.
+
+### Option A: local Hardhat node
+
+```bash
+npm run node          # terminal 1
+npm run deploy:local  # terminal 2
+npm start             # terminal 3
+```
+
+In MetaMask, add the network `http://127.0.0.1:8545` (chain 31337) and import a few of the accounts printed by `npm run node`.
+
+### Option B: Remix IDE on ZKsync Era Testnet
+
+1. Bridge a small amount of Sepolia ETH to ZKsync Era Testnet (`portal.zksync.io`, network *Era Testnet*).
+2. Open [Remix](https://remix.ethereum.org). On the home tab, use *Import from GitHub* (or *Clone* this repository) and load `contracts/IdentityChain.sol`.
+3. In *Solidity compiler*, open *Advanced configurations*: compiler 0.8.24 or later, EVM version **cancun**, optimizer **enabled, 200 runs**. The optimizer is required: without it the bytecode sits right at the 24 KB limit.
+4. In *Deploy & run transactions*, choose *Injected Provider – MetaMask*, switch MetaMask to ZKsync Era Testnet (chain 312), then click *Deploy*.
+5. Copy the deployed address into the DApp settings and run `npm start` (or `lancer-dapp.bat`).
+
+A step-by-step walkthrough with screenshots, in French, is in [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Tests
 
