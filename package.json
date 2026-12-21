@@ -1,0 +1,20 @@
+{
+  "name": "identitychain",
+  "version": "1.0.0",
+  "description": "IdentityChain \u2014 gestion d\u00e9centralis\u00e9e des identit\u00e9s num\u00e9riques des employ\u00e9s (ZKsync Era)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "node scripts/compile.mjs && node --test test/*.test.mjs",
+    "node": "npx hardhat node",
+    "deploy:local": "node scripts/compile.mjs && node scripts/deploy-local.mjs",
+    "start": "npx --yes serve frontend -l 8080"
+  },
+  "devDependencies": {
+    "ethers": "6.17.0",
+    "hardhat": "2.30.0",
+    "solc": "0.8.39"
+  },
+  "license": "MIT"
+}
