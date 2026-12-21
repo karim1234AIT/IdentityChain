@@ -13,7 +13,7 @@ A decentralized app on ZKsync Era: personal data stays encrypted in the browser,
 [![Tests](https://img.shields.io/badge/tests-20%2F20_passing-2E7D4F)](#tests)
 [![License](https://img.shields.io/badge/license-MIT-E07B2C)](LICENSE)
 
-[Quick start](#quick-start) · [Deployment](#deployment) · [Architecture](#architecture) · [Security model](#security-model) · [Screenshots](#screenshots) · [Full report (FR)](docs/Rapport-IdentityChain.pdf)
+[Quick start](#quick-start) · [Deployment](#deployment) · [Architecture](#architecture) · [Security model](#security-model) · [Screenshots](#screenshots)
 
 <img src="docs/images/carte-dechiffree.jpg" width="760" alt="Decrypted employee identity card in the DApp">
 
@@ -202,7 +202,7 @@ IdentityChain/
 │       └── ipfs.js               # Pinata upload and download
 ├── test/                         # contract and cryptography tests
 ├── scripts/                      # compile.mjs (solc + ABI), deploy-local.mjs
-└── docs/                         # guide, report, diagrams, screenshots
+└── docs/                         # guide, diagrams, screenshots
 ```
 
 ## Contributing
